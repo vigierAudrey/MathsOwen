@@ -4,6 +4,8 @@ Application pour apprendre le **calcul mental** et les **tables de multiplicatio
 (conçue pour un enfant de 7 ans). Elle fonctionne sur smartphone, tablette et PC, s'installe
 comme une vraie application et marche **hors connexion**.
 
+👉 **Jouer / installer : https://vigieraudrey.github.io/MathsOwen/**
+
 ## Ce qu'il y a dedans
 
 **Additions**, en familles de calcul mental dans l'ordre conseillé :
