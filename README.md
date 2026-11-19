@@ -17,6 +17,8 @@ comme une vraie application et marche **hors connexion**.
 **7 façons de jouer** : 📖 J'apprends (avec cache-cache) · ✏️ Je calcule · 🎯 Je choisis ·
 🕵️ Le nombre caché · 👍 Vrai ou faux · 🃏 Memory · ⏱️ Défi chrono (avec records).
 
+Jeux d’arcade : 🫧 Les bulles · 🎯 La chasse au nombre · 🐹 Les taupes · 👾 Le boss (6 monstres à battre).
+
 **Pour mémoriser** :
 - Les calculs ratés reviennent plus souvent (répétition espacée).
 - Chaque erreur montre une image (cadres de 10, points) et une astuce.

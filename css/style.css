@@ -332,6 +332,117 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 .mem-card.flipped .mem-front { transform: rotateY(0); }
 .mem-card.matched .mem-front { background: var(--ok-l); border-color: var(--ok); color: var(--ok-d); animation: popc .4s ease; }
 
+/* ---------- Jeux d'arcade (menu) ---------- */
+.game-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 560px) { .game-grid { grid-template-columns: 1fr 1fr; } }
+.game-card {
+  border: 0; border-radius: var(--radius); padding: 14px 16px; min-height: 76px;
+  display: flex; align-items: center; gap: 14px; text-align: left; color: var(--ink);
+  background: var(--g1, #E6F6FF); box-shadow: 0 6px 0 var(--g2, #B9E2F7); transition: transform .1s;
+}
+.game-card:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--g2, #B9E2F7); }
+.game-emoji { font-size: 2.6rem; flex: none; animation: float 3s ease-in-out infinite; }
+.game-txt { display: flex; flex-direction: column; gap: 2px; }
+.game-txt b { font-size: 1.15rem; }
+.game-txt small { font-size: .9rem; color: var(--muted); }
+.game-bubbles { --g1: #DDF3FF; --g2: #A9DBF5; }
+.game-hunt { --g1: #FFE9D6; --g2: #F7C9A1; }
+.game-moles { --g1: #E5F6D9; --g2: #B8E09B; }
+.game-boss { --g1: #EFE3FF; --g2: #CBB0F3; }
+
+.q-card.mini { padding: 14px 10px; border-radius: 24px; }
+.q-card.mini .expr { font-size: clamp(2rem, 9vw, 3.4rem); }
+
+/* ---------- Les bulles ---------- */
+.bubbles { gap: 12px; }
+.bubble-sky {
+  position: relative; flex: 1; min-height: 300px; height: min(52dvh, 460px); border-radius: 26px; overflow: hidden;
+  background: linear-gradient(180deg, #CFEFFF, #EAF8FF 60%, #FFF6E9); box-shadow: inset 0 0 0 3px #BFE6FA;
+}
+.bub {
+  position: absolute; bottom: -28%; aspect-ratio: 1 / 1; border-radius: 50%; border: 0; padding: 0; min-width: 56px;
+  background: radial-gradient(circle at 30% 28%, rgba(255,255,255,.95), rgba(255,255,255,.35) 22%, rgba(140,200,255,.35) 60%, rgba(90,160,255,.45));
+  box-shadow: inset 0 0 0 3px rgba(255,255,255,.7), 0 4px 10px rgba(45,48,71,.1);
+  display: grid; place-items: center; animation: rise linear infinite;
+}
+.bub-num { font-size: clamp(1.4rem, 7vw, 2.4rem); font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; text-shadow: 0 2px 0 rgba(255,255,255,.8); }
+.bub.wide { aspect-ratio: auto; height: clamp(74px, 22vw, 112px); border-radius: 50%; }
+.bub.wide .bub-num { font-size: clamp(1.25rem, 5.8vw, 1.9rem); white-space: nowrap; }
+.bub.popped { animation-play-state: paused; background: transparent; box-shadow: none; transition: background .3s, box-shadow .3s; pointer-events: none; }
+.bub.popped > * { animation: popOut .45s ease forwards; }
+.bub.wobble > * { animation: shake .4s; }
+.bub.glow { box-shadow: inset 0 0 0 4px var(--ok), 0 0 0 6px rgba(33,178,124,.35), 0 0 22px rgba(33,178,124,.6); }
+.bub.miss { background: radial-gradient(circle at 30% 28%, rgba(255,255,255,.9), rgba(255,200,210,.6) 50%, rgba(240,80,110,.45)); opacity: .75; }
+.bub.miss .bub-num { color: var(--ko-d); font-size: clamp(.9rem, 4.2vw, 1.4rem); }
+.bubble-sky.done .bub, .bubble-sky.paused .bub { animation-play-state: paused; }
+.bubble-sky.done .bub:not(.popped) { opacity: .35; }
+.bubble-msg { text-align: center; font-size: 1.2rem; font-weight: 600; min-height: 1.5em; color: var(--accent-d); }
+@keyframes rise {
+  0% { bottom: -30%; margin-left: 0; }
+  25% { margin-left: 8px; }
+  50% { margin-left: -8px; }
+  75% { margin-left: 8px; }
+  100% { bottom: 104%; margin-left: 0; }
+}
+@keyframes popOut { 40% { transform: scale(1.3); opacity: 1; } to { transform: scale(1.7); opacity: 0; } }
+
+/* Chasse au nombre */
+.hunt-goal { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; text-align: center; font-weight: 600; font-size: 1.1rem; }
+.hunt-target {
+  font-size: 2.6rem; line-height: 1; color: #fff; background: var(--accent); border-radius: 18px;
+  padding: 6px 16px; box-shadow: 0 5px 0 var(--accent-d); animation: popc .4s ease;
+}
+.hunt-goal small { width: 100%; color: var(--muted); font-size: .95rem; }
+
+/* ---------- Les taupes ---------- */
+.moles { gap: 12px; }
+.mole-field {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 14px; border-radius: 26px;
+  background: linear-gradient(180deg, #A8DD7C, #7CC453); box-shadow: inset 0 -6px 0 rgba(0,0,0,.08);
+}
+.hole { position: relative; aspect-ratio: 1 / 1.15; overflow: hidden; border-radius: 0 0 50% 50% / 0 0 30% 30%; }
+.hole::after {
+  content: ''; position: absolute; left: 6%; right: 6%; bottom: 4%; height: 28%;
+  background: radial-gradient(ellipse at center, #4A3020 55%, #6B4630 72%, transparent 74%); z-index: 0;
+}
+.mole {
+  position: absolute; left: 12%; right: 12%; bottom: 6%; height: 88%; z-index: 1; border: 0; padding: 0;
+  background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  transform: translateY(105%); transition: transform .18s ease-out; pointer-events: none;
+}
+.mole.up { transform: translateY(0); pointer-events: auto; }
+.mole-face { font-size: clamp(2.8rem, 14vw, 4.2rem); line-height: 1; }
+.mole-sign {
+  background: #fff; border-radius: 12px; padding: 2px 10px; min-width: 2.2em; text-align: center;
+  font-size: clamp(1.2rem, 6vw, 1.9rem); font-weight: 700; box-shadow: 0 3px 0 rgba(0,0,0,.15); font-variant-numeric: tabular-nums;
+}
+.mole.bonked .mole-face { animation: spin .5s ease; }
+.mole.bonked .mole-sign { background: var(--ok); color: #fff; }
+.mole.wrong .mole-sign { background: var(--ko); color: #fff; }
+.mole.wrong .mole-face { animation: wiggle .3s ease 2; }
+
+/* ---------- Le boss ---------- */
+.boss-arena {
+  position: relative; border-radius: 26px; padding: 12px 14px 16px; overflow: hidden;
+  background: linear-gradient(180deg, #3B2F63, #5B4A8F); color: #fff; display: flex; flex-direction: column; gap: 8px; align-items: center;
+}
+.boss-name { font-weight: 600; font-size: 1.15rem; }
+.boss-level { justify-content: center; font-weight: 600; color: var(--muted); }
+.boss-hp { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; font-size: 1.15rem; }
+.heart.lost { opacity: .5; animation: popc .3s; }
+.boss-stage { display: flex; align-items: center; gap: 12px; }
+.boss-face { font-size: clamp(4rem, 20vw, 6rem); line-height: 1; animation: float 2.4s ease-in-out infinite; }
+.boss-face.hit { animation: bossHit .45s ease; }
+.boss-face.laugh { animation: wiggle .25s ease 3; }
+.boss-face.ko-out { animation: bossOut .9s ease forwards; }
+.boss-say { color: var(--ink); font-size: 1rem; max-width: 46vw; }
+.bolt { position: absolute; left: 50%; bottom: -20px; font-size: 2.6rem; opacity: 0; pointer-events: none; }
+.bolt.fire { animation: boltUp .4s ease-in; }
+.boss .q-card.mini { padding: 10px; }
+@keyframes boltUp { 0% { opacity: 1; transform: translate(-50%, 0) scale(.6); } 90% { opacity: 1; } 100% { opacity: 0; transform: translate(-90%, -150px) scale(1.4); } }
+@keyframes bossHit { 20% { transform: translateX(-10px) rotate(-8deg); filter: brightness(2); } 50% { transform: translateX(10px) rotate(8deg); } 80% { transform: translateX(-4px); } }
+@keyframes bossOut { 30% { transform: scale(1.3) rotate(20deg); } to { transform: scale(0) rotate(720deg); opacity: 0; } }
+
 /* ---------- Trophées ---------- */
 .sticker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 8px; }
 .sticker { aspect-ratio: 1 / 1; display: grid; place-items: center; font-size: 2rem; background: #FFF8E1; border-radius: 16px; }

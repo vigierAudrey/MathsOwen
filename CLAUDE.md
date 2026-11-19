@@ -29,7 +29,7 @@ réellement progresser (calcul mental, tables de multiplication).
 index.html, manifest.webmanifest, sw.js   PWA (installable, hors-ligne)
 css/style.css                             tout le style ; couleur par opération via .theme-<id>
 js/app.js                                 démarrage + déclaration des écrans
-js/modes.js                               modes de jeu (quiz, qcm, caché, vrai/faux, chrono…)
+js/modes.js                               modes d'entraînement (MODES) + jeux d'arcade (GAMES)
 js/core/
   store.js     état persistant (réglages, progrès, étoiles, records, historique)
   srs.js       répétition espacée (boîtes de Leitner 0→5), médailles
@@ -43,6 +43,7 @@ js/operations/
   multiplication.js   tables 1 à 10
 js/ui/        dom (h), keypad, visuals (SVG), sound (Web Audio), speech, confetti, components
 js/screens/   home, opMenu, session, results, learn, memory, rewards, parent
+              + jeux : bubbles, hunt (chasse au nombre), moles (taupes), boss
 ```
 
 ### Concepts
@@ -72,6 +73,12 @@ Les réglages par défaut sont fusionnés automatiquement avec les anciennes sau
   plus le libellé dans `MODE_ORDER`. Le gérer dans `screens/session.js` s'il faut une nouvelle saisie.
 - Mode avec écran propre (comme `memory`) : `screen: '<nom>'`, créer `js/screens/<nom>.js`,
   l'enregistrer dans `js/app.js`, l'ajouter à `sw.js`.
+- Jeu d'arcade (section « 🕹️ Les jeux » du menu) : entrée dans `GAMES` + `GAME_ORDER`
+  (`modes.js`), écran propre comme ci-dessus, style `.game-<id>` (couleurs `--g1`/`--g2`).
+  Réutiliser `createSession` (rattrapage des erreurs), `showCorrectionSheet` (correction
+  avec visuel + astuce) et `endSheet` de `ui/components.js`. Records : `st.records['<jeu>:<opId>']`,
+  à afficher dans `screens/rewards.js` ; historique : `st.history` avec `mode: '<jeu>'`.
+  Une opération peut restreindre ses jeux avec `games: ['bubbles', …]`.
 
 ## Lancer / tester
 
@@ -96,6 +103,5 @@ python3 -m http.server 8000      # puis http://localhost:8000
 
 ## Idées prévues (feuille de route)
 
-Soustractions, divisions, compléments à 100, défis du jour, mode « boss » (série de questions
-contre un monstre), carte d'aventure avec niveaux à débloquer, plusieurs profils enfants,
+Soustractions, divisions, compléments à 100, défis du jour, carte d'aventure avec niveaux à débloquer, plusieurs profils enfants,
 export Play Store via PWABuilder / Capacitor.

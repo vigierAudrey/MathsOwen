@@ -15,3 +15,13 @@ export const MODES = {
 };
 
 export const MODE_ORDER = ['learn', 'quiz', 'qcm', 'missing', 'truefalse', 'memory', 'chrono'];
+
+// Jeux d'arcade : chacun a son écran (js/screens/<screen>.js).
+export const GAMES = {
+  bubbles: { id: 'bubbles', label: 'Les bulles', emoji: '🫧', desc: 'Éclate la bulle qui a la bonne réponse', screen: 'bubbles' },
+  hunt: { id: 'hunt', label: 'La chasse au nombre', emoji: '🎯', desc: 'Éclate tous les calculs qui font le nombre', screen: 'hunt' },
+  moles: { id: 'moles', label: 'Les taupes', emoji: '🐹', desc: 'Tape vite la taupe qui a la réponse', screen: 'moles', timed: true },
+  boss: { id: 'boss', label: 'Le boss', emoji: '👾', desc: 'Calcule pour battre le monstre', screen: 'boss' },
+};
+
+export const GAME_ORDER = ['bubbles', 'hunt', 'moles', 'boss'];

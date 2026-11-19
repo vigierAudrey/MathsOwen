@@ -4,6 +4,7 @@ import { STICKERS, STARS_PER_STICKER, unlockedCount } from '../core/rewards.js';
 import { operations, getOp } from '../operations/index.js';
 import { masteryOf, medal } from '../core/srs.js';
 import { header, levelBadge } from '../ui/components.js';
+import { BOSSES } from './boss.js';
 
 export default function rewards() {
   const st = getState();
@@ -36,6 +37,21 @@ export default function rewards() {
       return h('div', { class: 'record-row' }, h('span', {}, `⏱️ ${op.symbol} ${labels.join(', ')} (${secs} s)`), h('b', {}, `${v}`));
     })
     .filter(Boolean);
+
+  // Records des jeux d'arcade.
+  const GAME_REC = {
+    bubbles: (v) => ['🫧 Les bulles', `${v} / 10`],
+    hunt: (v) => ['🎯 Chasse au nombre', `${v} / 6`],
+    moles: (v, secs) => [`🐹 Les taupes (${secs} s)`, `${v}`],
+    boss: (v) => ['👾 Boss vaincus', `${v} / ${BOSSES.length} ${BOSSES.slice(0, v).map((b) => b.emoji).join('')}`],
+  };
+  for (const [k, v] of Object.entries(st.records)) {
+    const [game, opId, secs] = k.split(':');
+    const op = getOp(opId);
+    if (!GAME_REC[game] || !op || !v) continue;
+    const [label, value] = GAME_REC[game](v, secs);
+    recordRows.push(h('div', { class: 'record-row' }, h('span', {}, `${op.symbol} ${label}`), h('b', {}, value)));
+  }
 
   return h(
     'div',

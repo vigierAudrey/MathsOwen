@@ -4,7 +4,9 @@ import { h } from '../ui/dom.js';
 import { getState, update, save, resetProgress, exportData, importData } from '../core/store.js';
 import { operations } from '../operations/index.js';
 import { factStat, masteryOf } from '../core/srs.js';
-import { MODES } from '../modes.js';
+import { MODES as BASE_MODES, GAMES } from '../modes.js';
+
+const MODES = { ...BASE_MODES, ...GAMES };
 import { header } from '../ui/components.js';
 
 export default function parent() {

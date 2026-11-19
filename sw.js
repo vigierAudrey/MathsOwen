@@ -3,7 +3,7 @@
 // mise à jour en arrière-plan (la nouvelle version s'affiche au lancement suivant).
 // ⚠️ Quand on ajoute un fichier, l'ajouter à ASSETS et incrémenter VERSION.
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `mathsowen-${VERSION}`;
 const ASSETS = [
   './',
@@ -37,6 +37,10 @@ const ASSETS = [
   'js/screens/results.js',
   'js/screens/learn.js',
   'js/screens/memory.js',
+  'js/screens/bubbles.js',
+  'js/screens/hunt.js',
+  'js/screens/moles.js',
+  'js/screens/boss.js',
   'js/screens/rewards.js',
   'js/screens/parent.js',
 ];

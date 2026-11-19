@@ -6,7 +6,7 @@ import { getState } from '../core/store.js';
 import { go } from '../core/router.js';
 import { getOp, enabledSkills } from '../operations/index.js';
 import { masteryOf, medal } from '../core/srs.js';
-import { MODES, MODE_ORDER } from '../modes.js';
+import { MODES, MODE_ORDER, GAMES, GAME_ORDER } from '../modes.js';
 import { header, mascot } from '../ui/components.js';
 
 const selections = {}; // mémorise le choix de l'enfant pendant la visite
@@ -56,6 +56,21 @@ export default function opMenu({ opId }) {
   };
   renderChips();
 
+  const params = () => ({ opId, skillIds: enabled.filter((s) => sel.has(s.id)).map((s) => s.id) });
+  const games = GAME_ORDER.filter((g) => !op.games || op.games.includes(g)).map((id) => GAMES[id]);
+  const gameGrid = h(
+    'div',
+    { class: 'game-grid' },
+    games.map((g) =>
+      h(
+        'button',
+        { class: `game-card game-${g.id}`, onclick: () => go(g.screen, params()) },
+        h('span', { class: 'game-emoji' }, g.emoji),
+        h('span', { class: 'game-txt' }, h('b', {}, g.label), h('small', {}, g.desc))
+      )
+    )
+  );
+
   const modes = MODE_ORDER.filter((m) => !op.modes || op.modes.includes(m)).map((id) => MODES[id]);
   const grid = h(
     'div',
@@ -66,9 +81,8 @@ export default function opMenu({ opId }) {
         {
           class: `mode-card mode-${m.id}`,
           onclick: () => {
-            const params = { opId, skillIds: enabled.filter((s) => sel.has(s.id)).map((s) => s.id) };
-            if (m.screen) go(m.screen, params);
-            else go('session', { ...params, mode: m.id });
+            if (m.screen) go(m.screen, params());
+            else go('session', { ...params(), mode: m.id });
           },
         },
         h('span', { class: 'mode-emoji' }, m.emoji),
@@ -78,6 +92,6 @@ export default function opMenu({ opId }) {
     )
   );
 
-  el.append(h('h2', { class: 'section-title' }, 'Je travaille…'), chips, h('h2', { class: 'section-title' }, 'Je joue à…'), grid);
+  el.append(h('h2', { class: 'section-title' }, 'Je travaille…'), chips, h('h2', { class: 'section-title' }, 'Je m’entraîne…'), grid, h('h2', { class: 'section-title' }, '🕹️ Les jeux'), gameGrid);
   return el;
 }

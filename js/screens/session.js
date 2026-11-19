@@ -1,6 +1,6 @@
 // Séance de questions (modes quiz, choix, nombre caché, vrai/faux, chrono).
 
-import { h, svgBlock } from '../ui/dom.js';
+import { h } from '../ui/dom.js';
 import { getState, save } from '../core/store.js';
 import { go, back } from '../core/router.js';
 import { getOp, factsFor, allFacts } from '../operations/index.js';
@@ -9,13 +9,12 @@ import { createSession } from '../core/session.js';
 import { buildQuestion, questionText } from '../core/question.js';
 import { keypad } from '../ui/keypad.js';
 import { sound } from '../ui/sound.js';
-import { speak, speechAvailable, stopSpeaking } from '../ui/speech.js';
-import { exprEl, factLine, mascot } from '../ui/components.js';
+import { stopSpeaking } from '../ui/speech.js';
+import { exprEl, mascot, correctionContent } from '../ui/components.js';
 import { pick } from '../core/util.js';
 import { unlockedCount } from '../core/rewards.js';
 
 const PRAISE = ['Bravo !', 'Super !', 'Génial !', 'Trop fort !', 'Excellent !', 'Parfait !', 'Waouh !', 'Bien vu !', 'Yes !'];
-const OOPS = ['Presque !', 'Pas grave, on apprend !', 'Oups ! Regarde bien :', 'On le retient ensemble :'];
 
 export default function sessionScreen(params) {
   const { opId, skillIds = [], mode: modeId, factIds } = params;
@@ -191,27 +190,8 @@ export default function sessionScreen(params) {
   }
 
   function showCorrection() {
-    const real = { ...q, hide: q.hide ?? 'c' };
-    const ok = h('button', { class: 'btn ok-btn', onclick: closeSheet }, 'J’ai compris ✓');
-    sheet.replaceChildren(
-      h(
-        'div',
-        { class: 'sheet-inner' },
-        mascot(pick(OOPS), { mood: 'think' }),
-        h('div', { class: 'fact-big' }, factLine(real)),
-        svgBlock(op.visual({ ...q.fact, a: q.a, b: q.b })),
-        h('ul', { class: 'hints' }, op.hint(q.fact).map((l) => h('li', {}, '💡 ', l))),
-        h(
-          'div',
-          { class: 'row' },
-          speechAvailable() ? h('button', { class: 'btn ghost', onclick: () => speak(op.say(q.a, q.b, q.c), { force: true }) }, '🔊 Écouter') : null,
-          ok
-        )
-      )
-    );
+    sheet.replaceChildren(correctionContent(op, q, closeSheet));
     sheet.classList.remove('hidden');
-    speak(op.say(q.a, q.b, q.c));
-    ok.focus();
   }
 
   function closeSheet() {

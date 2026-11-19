@@ -9,6 +9,10 @@ import sessionScreen from './screens/session.js';
 import results from './screens/results.js';
 import learn from './screens/learn.js';
 import memory from './screens/memory.js';
+import bubbles from './screens/bubbles.js';
+import hunt from './screens/hunt.js';
+import moles from './screens/moles.js';
+import boss from './screens/boss.js';
 import rewards from './screens/rewards.js';
 import parent from './screens/parent.js';
 
@@ -20,6 +24,10 @@ register('session', sessionScreen);
 register('results', results);
 register('learn', learn);
 register('memory', memory);
+register('bubbles', bubbles);
+register('hunt', hunt);
+register('moles', moles);
+register('boss', boss);
 register('rewards', rewards);
 register('parent', parent);
 

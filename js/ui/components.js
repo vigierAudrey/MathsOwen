@@ -1,10 +1,13 @@
 // Composants partagés entre les écrans.
 
-import { h } from './dom.js';
+import { h, svgBlock } from './dom.js';
 import { back } from '../core/router.js';
+import { speak, speechAvailable, stopSpeaking } from './speech.js';
 import { getState } from '../core/store.js';
 import { levelOf } from '../core/rewards.js';
-import { randInt } from '../core/util.js';
+import { randInt, pick } from '../core/util.js';
+
+export const OOPS = ['Presque !', 'Pas grave, on apprend !', 'Oups ! Regarde bien :', 'On le retient ensemble :'];
 
 export const starPill = () => h('div', { class: 'stars-pill' }, '⭐ ', String(getState().stars));
 
@@ -112,4 +115,73 @@ export function parentGate(onSuccess) {
   );
   document.body.append(overlay);
   setTimeout(() => input.focus(), 50);
+}
+
+/**
+ * Contenu de la correction : le bon calcul, le visuel et l'astuce.
+ * q : question issue de buildQuestion (ou { fact, a, b, c, sym, hide }).
+ */
+export function correctionContent(op, q, onOk) {
+  const real = { ...q, hide: q.hide ?? 'c' };
+  const ok = h('button', { class: 'btn ok-btn', onclick: onOk }, 'J’ai compris ✓');
+  const inner = h(
+    'div',
+    { class: 'sheet-inner' },
+    mascot(pick(OOPS), { mood: 'think' }),
+    h('div', { class: 'fact-big' }, factLine(real)),
+    svgBlock(op.visual({ ...q.fact, a: q.a, b: q.b })),
+    h('ul', { class: 'hints' }, op.hint(q.fact).map((l) => h('li', {}, '💡 ', l))),
+    h(
+      'div',
+      { class: 'row' },
+      speechAvailable() ? h('button', { class: 'btn ghost', onclick: () => speak(op.say(q.a, q.b, q.c), { force: true }) }, '🔊 Écouter') : null,
+      ok
+    )
+  );
+  speak(op.say(q.a, q.b, q.c));
+  setTimeout(() => ok.focus(), 50);
+  return inner;
+}
+
+/**
+ * Feuille de correction autonome pour les jeux : s'ajoute à `parent`,
+ * se ferme avec le bouton, Entrée ou Espace, puis appelle onClose.
+ */
+export function showCorrectionSheet(parent, op, q, onClose) {
+  const close = () => {
+    if (!sheet.isConnected) return;
+    document.removeEventListener('keydown', onKey, true);
+    sheet.remove();
+    stopSpeaking();
+    onClose?.();
+  };
+  const onKey = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      e.stopPropagation();
+      close();
+    }
+  };
+  const sheet = h('div', { class: 'sheet' }, correctionContent(op, q, close));
+  document.addEventListener('keydown', onKey, true);
+  parent.append(sheet);
+  return { el: sheet, close };
+}
+
+/** Écran de fin d'un jeu : Pilou, étoiles gagnées, rejouer / retour. */
+export function endSheet(parent, { text, mood = 'wow', stars, replay, extra }) {
+  parent.append(
+    h(
+      'div',
+      { class: 'sheet' },
+      h(
+        'div',
+        { class: 'sheet-inner center' },
+        mascot(text, { mood }),
+        stars ? h('div', { class: 'earned' }, `+${stars} ⭐`) : null,
+        extra || null,
+        h('div', { class: 'row' }, h('button', { class: 'btn ghost', onclick: () => back() }, '← Menu'), h('button', { class: 'btn', onclick: replay }, '🔁 Rejouer'))
+      )
+    )
+  );
 }
