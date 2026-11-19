@@ -3,13 +3,14 @@
 // mise à jour en arrière-plan (la nouvelle version s'affiche au lancement suivant).
 // ⚠️ Quand on ajoute un fichier, l'ajouter à ASSETS et incrémenter VERSION.
 
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = `mathsowen-${VERSION}`;
 const ASSETS = [
   './',
   'index.html',
   'manifest.webmanifest',
   'css/style.css',
+  'css/adventure.css',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'js/app.js',
@@ -43,6 +44,12 @@ const ASSETS = [
   'js/screens/boss.js',
   'js/screens/rewards.js',
   'js/screens/parent.js',
+  'js/adventure/worlds.js',
+  'js/adventure/progress.js',
+  'js/adventure/homeCard.js',
+  'js/adventure/map.js',
+  'js/adventure/quest.js',
+  'js/adventure/treasures.js',
 ];
 
 self.addEventListener('install', (e) => {

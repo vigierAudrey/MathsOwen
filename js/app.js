@@ -15,6 +15,10 @@ import moles from './screens/moles.js';
 import boss from './screens/boss.js';
 import rewards from './screens/rewards.js';
 import parent from './screens/parent.js';
+// L'aventure (zone à part : js/adventure/)
+import adventureMap from './adventure/map.js';
+import quest from './adventure/quest.js';
+import treasures from './adventure/treasures.js';
 
 initStore(operations);
 
@@ -30,6 +34,9 @@ register('moles', moles);
 register('boss', boss);
 register('rewards', rewards);
 register('parent', parent);
+register('adventure', adventureMap);
+register('quest', quest);
+register('treasures', treasures);
 
 start();
 

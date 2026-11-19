@@ -44,7 +44,25 @@ js/operations/
 js/ui/        dom (h), keypad, visuals (SVG), sound (Web Audio), speech, confetti, components
 js/screens/   home, opMenu, session, results, learn, memory, rewards, parent
               + jeux : bubbles, hunt (chasse au nombre), moles (taupes), boss
+js/adventure/ L'AVENTURE (zone à part, ne modifie pas les écrans existants)
+  worlds.js    8 mondes × 6 étapes (ids w1-1… = clés de progression, ne pas renommer)
+  progress.js  st.adventure = { done: { étape: étoiles }, seen } ; déblocage, amis, couronnes
+  map.js       écran 'adventure' (carte, Pilou + amis libérés sur l'étape en cours)
+  quest.js     écran 'quest' : joue une étape (quiz, qcm, missing, truefalse, chrono, boss)
+  treasures.js écran 'treasures' : sac d'aventurier (amis libérés, couronnes d'or)
+  homeCard.js  carte « Mon aventure » de l'accueil
+css/adventure.css   style de l'aventure (.adv-*, .world-<id>)
 ```
+
+### L'aventure
+
+Histoire : le roi Zorglub a capturé les amis de Pilou. Chaque monde finit par un gardien
+qui retient un ami : le battre (avant de perdre 5 boucliers 🛡️) libère l'ami (+10 ⭐) et ouvre
+le monde suivant. Étapes : 8 questions, réussite à 70 % (1 à 3 étoiles) ; chrono : objectif
+`goal` en 60 s. 3 étoiles sur tout un monde = couronne d'or 👑. Les réponses alimentent la
+même répétition espacée que le reste de l'appli. Ajouter un monde : une entrée dans `WORLDS`
+(+ `.world-<id>` dans `css/adventure.css`). Branchements dans l'existant : `app.js` (3 écrans),
+`home.js` (carte), `index.html` (CSS), `sw.js`.
 
 ### Concepts
 
@@ -103,5 +121,5 @@ python3 -m http.server 8000      # puis http://localhost:8000
 
 ## Idées prévues (feuille de route)
 
-Soustractions, divisions, compléments à 100, défis du jour, carte d'aventure avec niveaux à débloquer, plusieurs profils enfants,
+Soustractions, divisions, compléments à 100, défis du jour, plusieurs profils enfants,
 export Play Store via PWABuilder / Capacitor.

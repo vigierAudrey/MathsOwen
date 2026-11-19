@@ -5,6 +5,7 @@ import { operations, comingSoon, enabledSkills, factsFor } from '../operations/i
 import { masteryOf } from '../core/srs.js';
 import { mascot, starPill, levelBadge, parentGate } from '../ui/components.js';
 import { pick } from '../core/util.js';
+import { adventureCard } from '../adventure/homeCard.js';
 
 const GREETINGS = [
   'On fait des maths ?',
@@ -41,6 +42,7 @@ export default function home() {
     ),
     mascot(h('span', {}, h('b', {}, `Salut ${name} !`), h('br'), pick(GREETINGS)), { size: 'big' }),
     levelBadge(),
+    adventureCard(),
     h(
       'div',
       { class: 'op-cards' },
