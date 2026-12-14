@@ -15,7 +15,10 @@ const isSafe = () => SAFE.includes(history.state?.name || 'home');
 export function setupUpdates() {
   if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
   // Première installation : aucune ancienne version à remplacer, donc rien à recharger.
-  const hadController = !!navigator.serviceWorker.controller;
+  // (En venant de l'accueil commun, la page peut être d'abord contrôlée par le service worker
+  // de l'accueil : ce n'est pas une ancienne version de CETTE appli.)
+  const mine = new URL('./sw.js', location.href).href;
+  const hadController = navigator.serviceWorker.controller?.scriptURL === mine;
   let waiting = null;
 
   navigator.serviceWorker.addEventListener('controllerchange', () => {

@@ -6,6 +6,7 @@ import { speak, speechAvailable, stopSpeaking } from './speech.js';
 import { getState } from '../core/store.js';
 import { levelOf } from '../core/rewards.js';
 import { randInt, pick } from '../core/util.js';
+import { linked, parentLogin } from '../core/sync.js';
 
 export const OOPS = ['Presque !', 'Pas grave, on apprend !', 'Oups ! Regarde bien :', 'On le retient ensemble :'];
 
@@ -77,6 +78,8 @@ export function levelBadge() {
 
 /** Petite question pour que seuls les adultes entrent dans l'espace parents. */
 export function parentGate(onSuccess) {
+  // Appareil relié au serveur : le parent se connecte avec son compte (core/sync.js).
+  if (linked()) return parentLogin(onSuccess);
   const a = randInt(12, 19);
   const b = randInt(3, 9);
   const input = h('input', { type: 'number', inputmode: 'numeric', class: 'gate-input', 'aria-label': 'Réponse' });

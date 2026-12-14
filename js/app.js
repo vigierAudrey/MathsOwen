@@ -1,7 +1,8 @@
 // Point d'entrée : initialise les données, déclare les écrans, démarre.
 
 import { operations } from './operations/index.js';
-import { initStore } from './core/store.js';
+import { initStore, getState, replaceState, onStoreEvent } from './core/store.js';
+import { startSync, withParentInfo, withHomeLink } from './core/sync.js';
 import { register, start } from './core/router.js';
 import home from './screens/home.js';
 import opMenu from './screens/opMenu.js';
@@ -22,8 +23,9 @@ import treasures from './adventure/treasures.js';
 import { setupUpdates } from './core/update.js';
 
 initStore(operations);
+startSync({ app: 'maths', getState, replaceState, onStoreEvent });
 
-register('home', home);
+register('home', withHomeLink(home));
 register('op', opMenu);
 register('session', sessionScreen);
 register('results', results);
@@ -34,7 +36,7 @@ register('hunt', hunt);
 register('moles', moles);
 register('boss', boss);
 register('rewards', rewards);
-register('parent', parent);
+register('parent', withParentInfo(parent));
 register('adventure', adventureMap);
 register('quest', quest);
 register('treasures', treasures);

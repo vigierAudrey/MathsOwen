@@ -5,6 +5,9 @@
 const KEY = 'mathsowen';
 const VERSION = 1;
 let state = null;
+// Prévenu à chaque sauvegarde ('save') ou remise à zéro / import ('replace') : synchronisation (core/sync.js).
+let hook = null;
+export const onStoreEvent = (fn) => (hook = fn);
 
 function defaults(operations) {
   return {
@@ -62,12 +65,24 @@ export function initStore(operations) {
 
 export const getState = () => state;
 
-export function save() {
+function write() {
   try {
     localStorage.setItem(KEY, JSON.stringify(state));
   } catch {
     /* stockage indisponible (navigation privée) : on continue en mémoire */
   }
+}
+
+export function save() {
+  write();
+  hook?.('save');
+}
+
+/** Données reçues du serveur : remplacées sur place (les écrans gardent le même objet). */
+export function replaceState(next) {
+  for (const k of Object.keys(state)) if (!(k in next)) delete state[k];
+  Object.assign(state, next);
+  write();
 }
 
 export function update(fn) {
@@ -81,6 +96,7 @@ export function resetProgress() {
   state.records = {};
   state.history = [];
   save();
+  hook?.('replace');
 }
 
 export function exportData() {
@@ -92,4 +108,5 @@ export function importData(json) {
   if (!data || typeof data !== 'object' || !data.settings) throw new Error('Fichier invalide');
   state = merge(defaults(operationsRef), data);
   save();
+  hook?.('replace');
 }

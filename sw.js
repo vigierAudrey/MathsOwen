@@ -4,7 +4,7 @@
 // js/core/update.js recharge l'appli dès qu'on est sur un menu (jamais en plein exercice).
 // ⚠️ Quand on ajoute un fichier, l'ajouter à ASSETS et incrémenter VERSION.
 
-const VERSION = 'v5';
+const VERSION = 'v8';
 const CACHE = `mathsowen-${VERSION}`;
 const ASSETS = [
   './',
@@ -16,6 +16,7 @@ const ASSETS = [
   'icons/icon-512.png',
   'js/app.js',
   'js/modes.js',
+  'js/core/sync.js',
   'js/core/update.js',
   'js/core/util.js',
   'js/core/store.js',
@@ -68,7 +69,8 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET') return;
+  // Jamais le serveur de sauvegarde (/api/) : la progression doit toujours être fraîche.
+  if (e.request.method !== 'GET' || new URL(e.request.url).pathname.startsWith('/api/')) return;
   e.respondWith(
     caches.open(CACHE).then(async (cache) => {
       const cached = await cache.match(e.request, { ignoreSearch: true });

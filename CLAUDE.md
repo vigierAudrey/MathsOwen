@@ -119,6 +119,10 @@ python3 -m http.server 8000      # puis http://localhost:8000
   dépôt `../OwenAccueil`, voir son CLAUDE.md) : le serveur récupère `main` toutes les 2 min.
   `js/core/update.js` (identique dans les 3 applis) recharge l'appli installée dès qu'une nouvelle
   version est publiée (sur un menu, jamais en plein exercice) : **incrémenter `VERSION` reste indispensable**.
+- `js/core/sync.js` (identique dans les 3 applis, voir `../OwenAccueil/CLAUDE.md`) : sur un appareil relié,
+  la progression et les réglages se synchronisent avec le serveur. `store.js` le prévient via
+  `onStoreEvent` ; ne jamais réassigner l'état ailleurs que dans store.js. Le service worker ne met
+  jamais `/api/` en cache.
   Chaque `git push` sur `main` met le site à jour (1 à 2 min). Penser à incrémenter `VERSION` dans `sw.js`.
 - Messages de commit en français. L'e-mail de commit du dépôt est l'adresse noreply GitHub
   (configurée localement) : ne pas la remplacer par une adresse personnelle (dépôt public).
