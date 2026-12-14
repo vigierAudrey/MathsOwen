@@ -1,9 +1,10 @@
 // Service worker : rend l'appli disponible hors-ligne.
 // Stratégie "stale-while-revalidate" : réponse immédiate depuis le cache,
-// mise à jour en arrière-plan (la nouvelle version s'affiche au lancement suivant).
+// mise à jour en arrière-plan. Quand sw.js change, la nouvelle version s'installe et
+// js/core/update.js recharge l'appli dès qu'on est sur un menu (jamais en plein exercice).
 // ⚠️ Quand on ajoute un fichier, l'ajouter à ASSETS et incrémenter VERSION.
 
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CACHE = `mathsowen-${VERSION}`;
 const ASSETS = [
   './',
@@ -15,6 +16,7 @@ const ASSETS = [
   'icons/icon-512.png',
   'js/app.js',
   'js/modes.js',
+  'js/core/update.js',
   'js/core/util.js',
   'js/core/store.js',
   'js/core/srs.js',
@@ -53,7 +55,7 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {

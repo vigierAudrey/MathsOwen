@@ -19,6 +19,7 @@ import parent from './screens/parent.js';
 import adventureMap from './adventure/map.js';
 import quest from './adventure/quest.js';
 import treasures from './adventure/treasures.js';
+import { setupUpdates } from './core/update.js';
 
 initStore(operations);
 
@@ -40,6 +41,4 @@ register('treasures', treasures);
 
 start();
 
-if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-}
+setupUpdates();
