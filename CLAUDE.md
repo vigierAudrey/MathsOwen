@@ -115,6 +115,10 @@ python3 -m http.server 8000      # puis http://localhost:8000
 
 - Dépôt : https://github.com/vigierAudrey/MathsOwen (branche `main`).
 - Hébergement : **GitHub Pages** depuis `main` (racine) → https://vigieraudrey.github.io/MathsOwen/
+- Aussi servie par le serveur Hetzner → https://owen.blobsurf.com/MathsOwen/ (accueil commun des 3 applis,
+  dépôt `../OwenAccueil`, voir son CLAUDE.md) : le serveur récupère `main` toutes les 2 min.
+  `js/core/update.js` (identique dans les 3 applis) recharge l'appli installée dès qu'une nouvelle
+  version est publiée (sur un menu, jamais en plein exercice) : **incrémenter `VERSION` reste indispensable**.
   Chaque `git push` sur `main` met le site à jour (1 à 2 min). Penser à incrémenter `VERSION` dans `sw.js`.
 - Messages de commit en français. L'e-mail de commit du dépôt est l'adresse noreply GitHub
   (configurée localement) : ne pas la remplacer par une adresse personnelle (dépôt public).

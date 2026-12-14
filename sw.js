@@ -4,7 +4,7 @@
 // js/core/update.js recharge l'appli dès qu'on est sur un menu (jamais en plein exercice).
 // ⚠️ Quand on ajoute un fichier, l'ajouter à ASSETS et incrémenter VERSION.
 
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CACHE = `mathsowen-${VERSION}`;
 const ASSETS = [
   './',
@@ -81,7 +81,9 @@ self.addEventListener('fetch', (e) => {
       if (cached) return cached;
       const res = await network;
       if (res) return res;
-      if (e.request.mode === 'navigate') return cache.match('index.html');
+      // './' plutôt que 'index.html' : certains serveurs redirigent index.html vers './', et une
+      // réponse redirigée ne peut pas servir de page.
+      if (e.request.mode === 'navigate') return (await cache.match('./')) || cache.match('index.html');
       return new Response('', { status: 504 });
     })
   );
