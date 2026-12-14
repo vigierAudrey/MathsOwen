@@ -255,8 +255,14 @@ export function startSync(c) {
 export function parentLogin(onSuccess) {
   if (parentSession()) return onSuccess();
   const a = auth();
-  const email = h('input', { type: 'email', class: 'gate-input owen-field', autocomplete: 'username', placeholder: 'E-mail', 'aria-label': 'E-mail' });
+  const email = h('input', { type: 'email', class: 'gate-input owen-field', autocomplete: 'username', autocapitalize: 'none', spellcheck: 'false', placeholder: 'E-mail', 'aria-label': 'E-mail' });
   const pass = h('input', { type: 'password', class: 'gate-input owen-field', autocomplete: 'current-password', placeholder: 'Mot de passe', 'aria-label': 'Mot de passe' });
+  const eye = h('button', { type: 'button', class: 'owen-eye', 'aria-label': 'Afficher le mot de passe', onclick: () => {
+    const show = pass.type === 'password';
+    pass.type = show ? 'text' : 'password';
+    eye.textContent = show ? '🙈' : '👁️';
+    eye.setAttribute('aria-label', show ? 'Cacher le mot de passe' : 'Afficher le mot de passe');
+  } }, '👁️');
   const err = h('div', { class: 'gate-err' });
   const submit = h('button', { type: 'submit', class: 'btn' }, 'Entrer');
   const close = () => overlay.remove();
@@ -287,7 +293,7 @@ export function parentLogin(onSuccess) {
             close();
             onSuccess();
           } catch (e) {
-            err.textContent = e.msg || (e.status === 429 ? 'Trop d’essais : patiente un peu.' : e.status ? 'E-mail ou mot de passe incorrect.' : 'Pas de connexion internet.');
+            err.textContent = e.msg || (e.status === 429 ? 'Trop d’essais : patiente un peu.' : e.status ? 'E-mail ou mot de passe incorrect (compte parent, pas le compte administrateur).' : 'Pas de connexion internet.');
             pass.value = '';
           } finally {
             submit.disabled = false;
@@ -297,7 +303,7 @@ export function parentLogin(onSuccess) {
       h('h2', {}, '👤 Espace parents'),
       h('p', {}, 'Connecte-toi avec ton compte parent :'),
       email,
-      pass,
+      h('div', { class: 'owen-pass' }, pass, eye),
       err,
       h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn ghost', onclick: close }, 'Annuler'), submit)
     )
@@ -348,6 +354,8 @@ function injectStyle() {
   const css = `
 .owen-home{display:inline-block;margin:0 0 8px;padding:6px 14px;border-radius:999px;background:#fff;color:inherit;font-weight:600;text-decoration:none;box-shadow:0 3px 0 rgba(0,0,0,.08)}
 .owen-field{display:block;width:100%;margin:8px 0;font-size:1.1rem}
+.owen-pass{position:relative}.owen-pass .owen-field{padding-right:52px}
+.owen-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:1.4rem;padding:6px;cursor:pointer}
 .owen-banner{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:8px 0 12px;padding:10px 14px;border-radius:14px;font-weight:600}
 .owen-banner.editor{background:#E7F8EE;color:#11643A}
 .owen-banner.viewer{background:#FFF1D6;color:#7A4B00}

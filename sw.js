@@ -4,7 +4,7 @@
 // js/core/update.js recharge l'appli dès qu'on est sur un menu (jamais en plein exercice).
 // ⚠️ Quand on ajoute un fichier, l'ajouter à ASSETS et incrémenter VERSION.
 
-const VERSION = 'v8';
+const VERSION = 'v9';
 const CACHE = `mathsowen-${VERSION}`;
 const ASSETS = [
   './',
